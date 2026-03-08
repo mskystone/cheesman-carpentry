@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cheesman Carpentry & Paint | Savannah, GA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Open Sans',sans-serif; color:#2a2a2a; background:#fff; }
+
+    nav { background:#2c3e2d; padding:16px 48px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
+    .logo { font-family:'Oswald',sans-serif; color:#fff; font-size:22px; font-weight:700; letter-spacing:1px; }
+    .logo span { color:#a8c878; }
+    nav ul { list-style:none; display:flex; gap:28px; }
+    nav ul a { color:#c8d8c4; text-decoration:none; font-size:13px; font-weight:600; letter-spacing:0.5px; text-transform:uppercase; transition:color .2s; }
+    nav ul a:hover { color:#a8c878; }
+    .nav-cta { background:#a8c878; color:#2c3e2d; padding:10px 22px; border-radius:4px; font-weight:700; text-decoration:none; font-size:13px; text-transform:uppercase; letter-spacing:0.5px; }
+
+    .hero { background:linear-gradient(155deg,#1a2a1a 0%,#2c3e2d 55%,#1a2a1a 100%); color:#fff; padding:110px 48px 90px; text-align:center; }
+    .hero-badge { display:inline-block; border:1px solid #a8c878; color:#a8c878; padding:6px 18px; font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:3px; text-transform:uppercase; margin-bottom:24px; }
+    .hero h1 { font-family:'Oswald',sans-serif; font-size:56px; font-weight:700; line-height:1.05; margin-bottom:20px; letter-spacing:1px; text-transform:uppercase; }
+    .hero h1 em { color:#a8c878; font-style:normal; }
+    .hero p { font-size:17px; color:#b8c8b4; max-width:520px; margin:0 auto 40px; line-height:1.75; font-weight:300; }
+    .hero-buttons { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+    .btn-primary { background:#a8c878; color:#1a2a1a; padding:15px 38px; border-radius:4px; font-size:14px; font-weight:700; text-decoration:none; text-transform:uppercase; letter-spacing:1px; transition:background .2s; }
+    .btn-primary:hover { background:#8ab858; }
+    .btn-secondary { border:2px solid #a8c878; color:#a8c878; padding:15px 38px; border-radius:4px; font-size:14px; font-weight:700; text-decoration:none; text-transform:uppercase; letter-spacing:1px; transition:all .2s; }
+    .btn-secondary:hover { background:#a8c878; color:#1a2a1a; }
+
+    .trust-bar { background:#a8c878; padding:20px 48px; display:flex; justify-content:center; gap:60px; flex-wrap:wrap; }
+    .trust-item { text-align:center; }
+    .trust-item .num { font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; color:#1a2a1a; }
+    .trust-item .label { font-size:11px; color:#2c3e2d; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+
+    .section { padding:90px 48px; max-width:1100px; margin:0 auto; }
+    .section-label { font-family:'Oswald',sans-serif; font-size:13px; font-weight:600; letter-spacing:3px; color:#a8c878; text-transform:uppercase; margin-bottom:10px; }
+    .section h2 { font-family:'Oswald',sans-serif; font-size:40px; font-weight:700; margin-bottom:14px; color:#1a2a1a; text-transform:uppercase; letter-spacing:1px; }
+    .section .sub { font-size:16px; color:#666; margin-bottom:50px; max-width:480px; line-height:1.7; font-weight:300; }
+
+    .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2px; background:#1a2a1a; border:2px solid #1a2a1a; border-radius:8px; overflow:hidden; }
+    .service-card { background:#fff; padding:36px 28px; transition:background .2s; }
+    .service-card:hover { background:#f4f9f0; }
+    .service-icon { font-size:36px; margin-bottom:14px; }
+    .service-card h3 { font-family:'Oswald',sans-serif; font-size:18px; font-weight:700; color:#1a2a1a; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.5px; }
+    .service-card p { font-size:13px; color:#666; line-height:1.7; font-weight:300; }
+
+    .fred-section { background:#1a2a1a; color:#fff; padding:90px 48px; }
+    .fred-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .fred-text .section-label { color:#a8c878; }
+    .fred-text h2 { font-family:'Oswald',sans-serif; font-size:38px; font-weight:700; color:#fff; margin-bottom:18px; text-transform:uppercase; }
+    .fred-text p { font-size:15px; color:#9aaa96; line-height:1.85; font-weight:300; margin-bottom:14px; }
+    .fred-list { display:flex; flex-direction:column; gap:20px; }
+    .fred-item { display:flex; gap:16px; align-items:flex-start; padding:18px 20px; background:rgba(168,200,120,0.08); border-left:3px solid #a8c878; border-radius:0 6px 6px 0; }
+    .fred-item h4 { font-family:'Oswald',sans-serif; font-size:15px; font-weight:600; color:#fff; margin-bottom:3px; text-transform:uppercase; letter-spacing:0.5px; }
+    .fred-item p { font-size:13px; color:#9aaa96; line-height:1.6; margin:0; font-weight:300; }
+
+    .reviews-section { background:#f4f9f0; padding:90px 48px; }
+    .reviews-inner { max-width:1100px; margin:0 auto; }
+    .reviews-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:22px; margin-top:44px; }
+    .review-card { background:#fff; padding:28px; box-shadow:0 2px 14px rgba(0,0,0,0.06); border-top:3px solid #a8c878; }
+    .stars { color:#a8c878; font-size:17px; margin-bottom:12px; letter-spacing:2px; }
+    .review-card p { font-size:14px; color:#555; line-height:1.75; font-style:italic; margin-bottom:16px; font-weight:300; }
+    .reviewer { font-family:'Oswald',sans-serif; font-size:13px; font-weight:600; color:#1a2a1a; text-transform:uppercase; letter-spacing:1px; }
+    .reviewer-loc { font-size:12px; color:#999; margin-top:2px; }
+
+    .contact-section { padding:90px 48px; }
+    .contact-inner { max-width:900px; margin:0 auto; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; margin-top:44px; }
+    .contact-info h3 { font-family:'Oswald',sans-serif; font-size:24px; font-weight:700; color:#1a2a1a; margin-bottom:24px; text-transform:uppercase; }
+    .contact-detail { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .contact-detail .icon { font-size:18px; }
+    .contact-detail .text { font-size:14px; color:#555; }
+    .contact-form { display:flex; flex-direction:column; gap:12px; }
+    .contact-form input,.contact-form textarea,.contact-form select { padding:13px 16px; border:2px solid #d4e8c4; border-radius:4px; font-size:14px; font-family:'Open Sans',sans-serif; color:#333; outline:none; transition:border-color .2s; }
+    .contact-form input:focus,.contact-form textarea:focus { border-color:#a8c878; }
+    .contact-form textarea { resize:vertical; min-height:110px; }
+    .contact-form button { background:#2c3e2d; color:#fff; padding:15px; border:none; border-radius:4px; font-family:'Oswald',sans-serif; font-size:15px; font-weight:700; letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+    .contact-form button:hover { background:#a8c878; color:#1a2a1a; }
+
+    footer { background:#0a140a; color:#5a6a5a; padding:30px 48px; text-align:center; font-size:13px; }
+    footer strong { color:#a8c878; }
+
+    .demo-banner { background:linear-gradient(90deg,#ff6b35,#f7931e); color:#fff; text-align:center; padding:14px 20px; font-size:15px; font-weight:700; }
+    .demo-banner a { color:#fff; text-decoration:underline; }
+
+    @media(max-width:768px) { .hero h1{font-size:38px;} .fred-inner,.contact-grid{grid-template-columns:1fr;} nav ul{display:none;} }
+  </style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🌐 WEBSITE PREVIEW — Created for Cheesman Carpentry & Paint by Skystone Digital | <a href="mailto:morgan@skystonedigital.com">Claim your site for $149</a>
+</div>
+
+<nav>
+  <div class="logo">Cheesman <span>Carpentry</span> & Paint</div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Fred</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Quote</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Quote</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">📍 Savannah, GA · Expert Craftsman</div>
+  <h1>Built by Hand.<br><em>Done Right.</em></h1>
+  <p>Savannah's trusted craftsman for carpentry, painting, and handyman work. Fred Cheesman III brings decades of hands-on skill to every project.</p>
+  <div class="hero-buttons">
+    <a href="#contact" class="btn-primary">Get a Free Quote</a>
+    <a href="tel:9127135151" class="btn-secondary">📞 (912) 713-5151</a>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><div class="num">20+</div><div class="label">Years Experience</div></div>
+  <div class="trust-item"><div class="num">400+</div><div class="label">Projects Done</div></div>
+  <div class="trust-item"><div class="num">⭐ 5.0</div><div class="label">Client Rating</div></div>
+  <div class="trust-item"><div class="num">100%</div><div class="label">Licensed & Insured</div></div>
+</div>
+
+<div class="section" id="services">
+  <div class="section-label">Specialties</div>
+  <h2>Services</h2>
+  <p class="sub">From fine carpentry to full interior paint jobs — skilled, reliable, and done with genuine craftsmanship.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🪚</div><h3>Custom Carpentry</h3><p>Built-ins, shelving, trim work, crown molding, and custom woodwork crafted to your exact specs.</p></div>
+    <div class="service-card"><div class="service-icon">🎨</div><h3>Interior Painting</h3><p>Walls, ceilings, trim, and cabinets painted with precision — clean prep, smooth finish, zero mess.</p></div>
+    <div class="service-card"><div class="service-icon">🏡</div><h3>Exterior Painting</h3><p>Full exterior repaints that stand up to Savannah's climate — properly prepped, primed, and finished.</p></div>
+    <div class="service-card"><div class="service-icon">🔨</div><h3>General Handyman</h3><p>Repairs, installations, and fixes around the home — no job too small, no shortcut taken.</p></div>
+    <div class="service-card"><div class="service-icon">🚪</div><h3>Doors & Trim</h3><p>Installation, repair, or replacement of doors, baseboards, window casings, and all interior trim.</p></div>
+    <div class="service-card"><div class="service-icon">🧱</div><h3>Drywall & Patching</h3><p>Holes, cracks, and water damage repaired and finished seamlessly before any paint goes on.</p></div>
+  </div>
+</div>
+
+<div class="fred-section" id="about">
+  <div class="fred-inner">
+    <div class="fred-text">
+      <div class="section-label">About</div>
+      <h2>Fred Cheesman III</h2>
+      <p>Fred has spent decades perfecting his craft in Savannah. Whether it's custom carpentry or a full repaint, he brings the same standard to every job: do it right, or don't do it at all.</p>
+      <p>He's locally known, personally invested, and proud of the work that bears his name.</p>
+    </div>
+    <div class="fred-list">
+      <div class="fred-item"><div><h4>Owner-Operated</h4><p>Fred is on every job personally — not a crew of subcontractors, but the craftsman himself.</p></div></div>
+      <div class="fred-item"><div><h4>Meticulous Prep Work</h4><p>Every surface properly cleaned, sanded, and primed before any paint or material is applied.</p></div></div>
+      <div class="fred-item"><div><h4>Locally Trusted</h4><p>Built on referrals and repeat clients across Savannah — a reputation earned one project at a time.</p></div></div>
+      <div class="fred-item"><div><h4>Upfront Quotes</h4><p>Clear, honest estimates before any work begins — no surprises on the final bill.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-label">Client Feedback</div>
+    <h2>What Savannah Says</h2>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★ ★ ★ ★ ★</div><p>"Fred built custom shelving throughout our living room and painted the whole downstairs. The craftsmanship is extraordinary — it looks like it came with the house."</p><div class="reviewer">Brian K.</div><div class="reviewer-loc">Savannah, GA</div></div>
+      <div class="review-card"><div class="stars">★ ★ ★ ★ ★</div><p>"He repainted our exterior and it completely transformed the house. Meticulous prep work, beautiful finish. Our neighbors stopped to ask who did it."</p><div class="reviewer">Donna S.</div><div class="reviewer-loc">Thunderbolt, GA</div></div>
+      <div class="review-card"><div class="stars">★ ★ ★ ★ ★</div><p>"Fred replaced all our interior doors and trim and did the painting. Everything is perfect — the lines are razor sharp. He takes real pride in his work."</p><div class="reviewer">Mike A.</div><div class="reviewer-loc">Savannah, GA</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2>Request a Free Quote</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Fred</h3>
+        <div class="contact-detail"><span class="icon">📞</span><span class="text">(912) 713-5151</span></div>
+        <div class="contact-detail"><span class="icon">📧</span><span class="text">fredcheesmaniii@gmail.com</span></div>
+        <div class="contact-detail"><span class="icon">📍</span><span class="text">Savannah, GA and surrounding areas</span></div>
+        <div class="contact-detail"><span class="icon">🕐</span><span class="text">Mon–Sat: 7am – 6pm</span></div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Your Name" required/>
+        <input type="tel" placeholder="Phone Number" required/>
+        <input type="email" placeholder="Email Address"/>
+        <select><option value="">What do you need?</option><option>Custom Carpentry</option><option>Interior Painting</option><option>Exterior Painting</option><option>Doors & Trim</option><option>Drywall & Patching</option><option>General Handyman</option><option>Multiple Services</option></select>
+        <textarea placeholder="Tell us about your project..."></textarea>
+        <button type="submit">Request My Quote →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <strong>Cheesman Carpentry & Paint</strong> · Savannah, GA · All Rights Reserved</p>
+  <p style="margin-top:8px;font-size:12px;color:#3a4a3a;">Website by <strong>Skystone Digital</strong> · morgan@skystonedigital.com</p>
+</footer>
+</body>
+</html>
